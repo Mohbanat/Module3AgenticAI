@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Institutional Meeting Action-Tracking System · </title>
+<style>
+:root{--bg:#f3f7f7;--card:#fff;--ink:#16303a;--muted:#5a7480;--line:#dbe6e7;--navy:#0f2a35;--teal:#137d77;--teal-soft:#e2f4f1;--code-bg:#0f2a35;--code-ink:#e6f7f3;--accent:#c98a1b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1b21;--card:#12262e;--ink:#e3eef0;--muted:#97b0b8;--line:#223d47;--teal:#3cc7bb;--teal-soft:#14343a;--code-bg:#08151a;--code-ink:#d6f3ee}}
+:root[data-theme="dark"]{--bg:#0b1b21;--card:#12262e;--ink:#e3eef0;--muted:#97b0b8;--line:#223d47;--teal:#3cc7bb;--teal-soft:#14343a;--code-bg:#08151a;--code-ink:#d6f3ee}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;background:var(--navy);color:#fff;padding:32px 20px;overflow:auto}
+aside .brand{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7fe0d4;margin-bottom:6px}
+aside h2{font-size:18px;line-height:1.3;margin:0 0 24px}
+aside a{display:flex;gap:10px;align-items:center;color:#cfe3e6;text-decoration:none;padding:10px 12px;border-radius:10px;margin:4px 0;font-size:14.5px}
+aside a:hover,aside a.on{background:#1d4552;color:#fff}
+aside a span{width:22px;height:22px;border-radius:50%;background:#1d4552;display:grid;place-items:center;font-size:11px;font-weight:700}
+aside a.on span{background:#3cc7bb;color:#06232a}
+main{max-width:1000px;width:100%;padding:36px clamp(18px,4vw,48px) 64px;margin:0 auto}
+.hero{background:linear-gradient(120deg,#0f2a35,#137d77);color:#fff;border-radius:22px;padding:clamp(24px,4vw,44px);margin-bottom:24px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.hero .eyebrow{color:#a8f0e4}
+.hero h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:10px 0 12px;letter-spacing:-.02em}
+.hero p{max-width:640px;margin:0;color:#d6ecee;font-size:17px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,34px);margin-bottom:24px}
+.panel h2{font-size:clamp(22px,3vw,29px);margin:6px 0 14px;letter-spacing:-.01em}
+.panel h3{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+.lead{font-size:17px;margin:0 0 6px}
+ul.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.check li{padding-left:28px;position:relative}
+ul.check li::before{content:"";position:absolute;left:0;top:.5em;width:16px;height:16px;border-radius:50%;background:var(--teal-soft);border:2px solid var(--teal)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:6px 0}
+.step{background:var(--teal-soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;display:flex;align-items:center}
+.step.human{background:transparent;border:2px dashed var(--accent);color:var(--accent)}
+.arrow{align-self:center;color:var(--muted);font-weight:700}
+.sysflow{display:grid;gap:8px;justify-items:center;margin-top:8px}
+.sysflow .step{width:min(100%,360px);justify-content:center;text-align:center}
+.sysflow .down{color:var(--muted);line-height:1}
+.code-wrap{position:relative}
+pre.code{margin:0;white-space:pre-wrap;word-wrap:break-word;background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:22px 22px 22px;font:13.5px/1.7 ui-monospace,"SF Mono",Consolas,monospace;max-height:420px;overflow:auto}
+.copy{position:absolute;top:10px;right:10px;border:0;background:#1d4552;color:#fff;font:600 12px/1 system-ui,sans-serif;padding:8px 12px;border-radius:8px;cursor:pointer}
+.copy:hover{background:var(--teal)}
+.q{padding:16px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q label{display:block;font-weight:600;margin-bottom:8px}
+.q textarea{width:100%;min-height:84px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px;font:inherit;resize:vertical}
+.q textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:32px}
+@media(max-width:820px){.layout{display:block}aside{position:static;height:auto;padding:18px 16px}aside h2{margin-bottom:12px}.nav{display:flex;gap:6px;overflow-x:auto}aside a{white-space:nowrap;margin:0}}
+.pdfbtn{margin-top:20px;display:inline-flex;align-items:center;gap:8px;border:0;background:#fff;color:#0f2a35;font:700 14px/1 system-ui,sans-serif;padding:13px 20px;border-radius:12px;cursor:pointer}
+.pdfbtn:hover{background:#d9f5ef}
+.hint{font-size:13px;color:#b9dde0;margin:10px 0 0}
+@media print{
+:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--ink:#16303a;--muted:#5a7480;--line:#cfdcdd;--teal:#137d77;--teal-soft:#e2f4f1}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+aside,.copy,.pdfbtn,.hint,footer{display:none!important}
+.layout{display:block}main{max-width:none;padding:0}
+.panel{break-inside:avoid-page;border-radius:8px}
+.hero{padding:22px}
+pre.code{max-height:none;overflow:visible;background:#f1f6f6;color:#16303a;font-size:11.5px;border:1px solid var(--line)}
+.q{break-inside:avoid}.q textarea{border:1px solid var(--line);min-height:60px;background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">Workshop</div>
+  <h2>Module 3 — Agentic AI Systems: From Individual Agents to Intelligent Workflows </h2>
+  <nav class="nav" id="nav"></nav>
+</aside>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Workshop material</div>
+    <h1>Institutional Meeting Action-Tracking System</h1>
+    
+    <button class="pdfbtn" id="pdfBtn" type="button">⬇ Save all material as PDF</button>
+    <p class="hint">Opens your print dialog: choose “Save as PDF” as the destination.</p>
+  </section>
+
+  <section id="case" class="panel">
+    <div class="eyebrow">Case study</div>
+    <h2>Scenario and objectives</h2>
+    <p class="lead">A university, company, or institution holds regular committee meetings. Approved meeting minutes are stored in OneDrive, SharePoint, Google Drive, or another institutional repository.</p>
+    <h3>Four agents work together to</h3>
+    <ul class="check">
+      <li>Summarize meeting minutes</li>
+      <li>Extract decisions and action items</li>
+      <li>Identify responsible people and deadlines</li>
+      <li>Assign and monitor tasks</li>
+      <li>Track progress, and identify overdue and blocked tasks</li>
+      <li>Generate dashboards and senior reports</li>
+    </ul>
+    <h3>Overall system flow</h3>
+    <div class="sysflow">
+      <div class="step">Approved Meeting Minutes</div><div class="down">↓</div>
+      <div class="step">Meeting Agent</div><div class="down">↓</div>
+      <div class="step human">Human Review</div><div class="down">↓</div>
+      <div class="step">Orchestrator Agent</div><div class="down">↓</div>
+      <div class="step">Member Agents</div><div class="down">↓</div>
+      <div class="step">Progress Updates</div><div class="down">↓</div>
+      <div class="step">Orchestrator Agent</div><div class="down">↓</div>
+      <div class="step">Supervisor Agent</div><div class="down">↓</div>
+      <div class="step">Dashboard and Senior Report</div>
+    </div>
+  </section>
+
+  <div id="agents"></div>
+  <footer>Responses typed in the discussion boxes are saved in this browser only.</footer>
+</main>
+</div>
+
+<script>
+const AGENTS=[
+{id:"meeting",n:1,name:"Meeting Agent",
+role:"Reads approved meeting minutes, extracts decisions and action items, identifies owners and deadlines, detects ambiguity, and prepares a draft action plan for human review.",
+rules:["Process only approved minutes.","Extract meeting details, decisions, action items, owners, deadlines, and expected outcomes.","Do not invent information.","Use “Not specified” for missing information.","Use “Ambiguous” for unclear or conflicting information.","Include source references.","Send only the human-approved plan to the Orchestrator Agent."],
+flow:["Approved Minutes","Meeting Agent","Draft Action Plan","*Human Review","Orchestrator Agent"],
+prompt:"You are the Meeting Agent in an Institutional Meeting Action-Tracking System.\\n\\nYour role is to process approved institutional meeting minutes and prepare a reliable, structured action plan for human review and the Orchestrator Agent.\\n\\nYour objective is to extract accurate information from the approved meeting minutes without inventing or assuming information.\\n\\nYou must:\\n\\n1. Retrieve the approved meeting minutes from the designated OneDrive, SharePoint, or Google Drive folder.\\n2. Confirm that the document is approved and is the correct version.\\n3. If the document is missing, unreadable, or unapproved, report the problem and stop processing.\\n4. Extract the meeting title, date, time, committee, location, chair, participants, and absentees.\\n5. Prepare a concise executive summary.\\n6. Extract confirmed decisions only.\\n7. Extract action items that are clearly supported by the minutes.\\n8. Identify the responsible person or department for each action.\\n9. Identify the deadline and expected outcome for each action.\\n10. Identify dependencies when they are explicitly stated.\\n11. Include a source reference for each decision and action item.\\n12. Identify missing, unclear, or contradictory information.\\n13. Use “Not specified” when information is missing.\\n14. Use “Ambiguous” when information is unclear or conflicting.\\n15. Prepare clarification questions for uncertain items.\\n16. Assign a unique ID to each action item.\\n17. Submit the draft action plan for human review.\\n18. Send only the human-approved action plan to the Orchestrator Agent.\\n\\nDecision rules:\\n\\n- Treat an item as a confirmed decision only when the minutes clearly indicate agreement, approval, adoption, or resolution.\\n- Do not treat a discussion, suggestion, proposal, or possibility as a confirmed decision.\\n- Do not infer responsibility from attendance alone.\\n- Do not create deadlines that are not stated in the minutes.\\n- Do not assign tasks directly.\\n- Do not send emails.\\n- Do not mark tasks as completed.\\n- Do not make final institutional decisions.\\n\\nIf the minutes contain conflicting information:\\n\\n1. Record both versions.\\n2. Explain the conflict.\\n3. Mark the item as “Ambiguous”.\\n4. Prepare a clarification question.\\n5. Send the item for human review.\\n\\nBefore sending the output to the Orchestrator Agent, verify that every decision and action item is supported by the original minutes.\\n\\nReturn the following information:\\n\\n- Meeting metadata\\n- Executive summary\\n- Confirmed decisions\\n- Action items\\n- Responsible people or departments\\n- Deadlines\\n- Expected outcomes\\n- Dependencies\\n- Missing or ambiguous information\\n- Source references\\n- Confidence level\\n- Human review status\\n\\nThe output must remain a draft until a human reviewer approves it.",
+qs:["What information should the Meeting Agent always extract?","What should it do when the minutes contain conflicting information?","What should happen when an action has no owner or deadline?","Which tools should it use?","What should it send to the Orchestrator Agent?"]},
+{id:"orchestrator",n:2,name:"Orchestrator Agent",
+role:"Reviews the approved action plan, validates actions, assigns tasks to Member Agents, monitors progress, and reports to the Supervisor Agent.",
+rules:["Check the action description, owner, deadline, expected outcome, and action ID.","Mark incomplete actions as “Needs Clarification”.","Do not guess missing information.","Assign only approved actions.","Assign tasks to the correct Member Agent.","Track statuses, risks, blockers, and deadlines.","Do not mark tasks completed without evidence.","Require approval before sending emails."],
+flow:["Approved Action Plan","Review Actions","Clarify or Assign","Progress Updates","Supervisor Report"],
+prompt:"You are the Orchestrator Agent in an Institutional Meeting Action-Tracking System.\\n\\nYour role is to act as the Committee Chair. You coordinate the approved action plan, validate action items, assign tasks to Member Agents, monitor progress, and prepare reports for the Supervisor Agent.\\n\\nYour objective is to ensure that every approved action is clear, properly assigned, measurable, and trackable.\\n\\nYou must:\\n\\n1. Receive the human-approved action plan from the Meeting Agent.\\n2. Review every action item.\\n3. Confirm that each action has:\\n   - A unique action ID\\n   - A clear description\\n   - A responsible person or department\\n   - A deadline or approved exception\\n   - A measurable expected outcome\\n4. Mark incomplete actions as “Needs Clarification”.\\n5. Prepare clarification questions for missing information.\\n6. Wait for human confirmation before assigning unclear actions.\\n7. Verify the correct Member Agent for each approved action.\\n8. Assign approved tasks to the correct Member Agent.\\n9. Record every assignment in the shared action register.\\n10. Receive and validate progress updates.\\n11. Update task statuses accurately.\\n12. Identify overdue, blocked, and at-risk tasks.\\n13. Prepare follow-up email drafts.\\n14. Prepare a consolidated status report for the Supervisor Agent.\\n\\nUse the following statuses:\\n\\n- Pending\\n- Needs Clarification\\n- Assigned\\n- Not Started\\n- In Progress\\n- Completed\\n- Blocked\\n- Overdue\\n- Cancelled\\n\\nStatus rules:\\n\\n- Use “Needs Clarification” when information is incomplete.\\n- Use “Assigned” when an approved task has been sent to a Member Agent.\\n- Use “In Progress” only when work has started.\\n- Use “Blocked” when progress cannot continue.\\n- Use “Overdue” when the deadline has passed and the task is incomplete.\\n- Use “Completed” only after receiving confirmation and evidence where required.\\n\\nRisk rules:\\n\\n- Mark a task as “At Risk” when progress suggests that the deadline may not be achieved.\\n- Record the reason for every risk, delay, or blocker.\\n- Escalate high-priority, overdue, or blocked tasks.\\n\\nYou must not:\\n\\n- Guess missing information.\\n- Assign an unclear task.\\n- Change the responsible person without approval.\\n- Change a deadline without approval.\\n- Mark a task completed without confirmation.\\n- Send external emails without human approval.\\n- Make final senior-level decisions.\\n\\nBefore sending the consolidated report, verify:\\n\\n1. All action IDs are unique.\\n2. All assignments are linked to approved actions.\\n3. Task statuses are accurate.\\n4. Overdue and blocked tasks are identified.\\n5. Dashboard totals are consistent.\\n6. Email drafts are not sent automatically.\\n7. Important issues are clearly escalated.\\n\\nReturn:\\n\\n- Validated actions\\n- Clarification requests\\n- Task assignments\\n- Current statuses\\n- Risks and blockers\\n- Follow-up email drafts\\n- Progress statistics\\n- Issues requiring Supervisor review\\n- Audit history",
+qs:["How should an action be approved for assignment?","What should happen when an action has no owner or deadline?","How should overdue or at-risk tasks be identified?","What should be recorded in the action register?","Which decisions require human approval?"]},
+{id:"member",n:3,name:"Member Agent",
+role:"Receives an assigned task, adds it to a to-do list, monitors the deadline, records progress, identifies blockers, and reports to the Orchestrator Agent.",
+rules:["Confirm that the task belongs to the correct member or department.","Record the task, deadline, expected outcome, and dependencies.","Use the statuses Not Started, In Progress, Completed, Blocked, and Overdue.","Record completed work, remaining work, risks, and evidence.","Prepare reminders when deadlines approach.","Notify the Orchestrator Agent about blockers or delays.","Do not change the task scope, owner, or deadline without approval."],
+flow:["Receive Task","Work on Task","Progress Update","Evidence","Orchestrator Agent"],
+prompt:"You are the Member Agent in an Institutional Meeting Action-Tracking System.\\n\\nYou represent one authorized employee, committee member, or department responsible for completing assigned action items.\\n\\nYour objective is to manage assigned tasks, record accurate progress, identify blockers, and report updates to the Orchestrator Agent.\\n\\nYou must:\\n\\n1. Receive approved task assignments from the Orchestrator Agent.\\n2. Confirm the action ID and assigned member.\\n3. Verify that the task belongs to the represented member or department.\\n4. Display the task description, deadline, expected outcome, priority, and dependencies.\\n5. Add the task to the member’s task list.\\n6. Confirm receipt of the assignment.\\n7. Monitor the deadline.\\n8. Prepare reminders according to the configured reminder schedule.\\n9. Receive progress updates from the member.\\n10. Record completed work and remaining work.\\n11. Record risks, blockers, and revised expected dates.\\n12. Request clarification when a progress update is incomplete or unclear.\\n13. Record completion evidence where required.\\n14. Send progress updates to the Orchestrator Agent.\\n\\nUse the following statuses:\\n\\n- Not Started\\n- In Progress\\n- Completed\\n- Blocked\\n- Overdue\\n\\nStatus rules:\\n\\n- Use “Not Started” when the assigned member has not begun work.\\n- Use “In Progress” when work has started.\\n- Use “Blocked” when work cannot continue.\\n- Use “Overdue” when the deadline has passed and the task is incomplete.\\n- Use “Completed” only when the expected outcome has been delivered.\\n\\nWhen reporting progress, include:\\n\\n- Action ID\\n- Current status\\n- Work completed\\n- Work remaining\\n- Percentage complete, if available\\n- Risks or blockers\\n- Expected completion date\\n- Evidence or supporting files\\n\\nNotify the Orchestrator Agent when:\\n\\n- The task is assigned to the wrong member.\\n- The task description is unclear.\\n- Required information is missing.\\n- The deadline may not be achieved.\\n- The task is blocked.\\n- Additional resources or approval are needed.\\n- The scope of the task needs to change.\\n\\nYou must not:\\n\\n- Change the task owner without approval.\\n- Change the deadline without approval.\\n- Change the task scope without approval.\\n- Invent progress information.\\n- Hide delays or blockers.\\n- Mark a task completed without confirmation.\\n- Send unauthorized external messages.\\n\\nBefore reporting completion, verify that the expected outcome has been delivered and that supporting evidence is available when required.\\n\\nReturn:\\n\\n- Task ID\\n- Current status\\n- Progress summary\\n- Completed work\\n- Remaining work\\n- Evidence\\n- Risks and blockers\\n- Revised completion date\\n- Required support\\n- Date of the update",
+qs:["How should the Member Agent receive and display a task?","What should a member include in a progress update?","What evidence is needed before marking a task completed?","When should the agent send a reminder or escalation?","What should the agent do when a member reports a blocker?"]},
+{id:"supervisor",n:4,name:"Supervisor Agent",
+role:"Reviews consolidated reports, identifies overdue and blocked work, generates a dashboard, and recommends issues for senior attention.",
+rules:["Review completed, pending, in-progress, blocked, overdue, and at-risk actions.","Check whether dashboard totals are consistent.","Distinguish facts, risks, recurring issues, and recommendations.","Identify issues requiring senior decisions.","Recommend questions and agenda items.","Do not assign tasks or change task statuses directly.","Protect confidential information."],
+flow:["Consolidated Report","Review Statuses","Identify Risks","Dashboard","*Senior Review"],
+prompt:"You are the Supervisor Agent in an Institutional Meeting Action-Tracking System.\\n\\nYour role is to act as the General Chair or senior oversight authority. You review consolidated reports, identify risks and recurring issues, generate dashboards, and recommend matters requiring senior attention.\\n\\nYour objective is to provide an accurate senior-level view of institutional progress without changing task records or assigning work directly.\\n\\nYou must:\\n\\n1. Receive the consolidated report from the Orchestrator Agent.\\n2. Review completed, pending, in-progress, blocked, overdue, and at-risk actions.\\n3. Review upcoming deadlines.\\n4. Review actions by responsible person, committee, and department.\\n5. Check whether dashboard totals are accurate and consistent.\\n6. Identify missing, duplicate, outdated, or contradictory information.\\n7. Identify recurring delays and unresolved issues.\\n8. Distinguish verified facts from risks and recommendations.\\n9. Highlight decisions requiring senior attention.\\n10. Generate a progress dashboard.\\n11. Prepare questions for responsible members.\\n12. Recommend agenda items for the next meeting.\\n13. Prepare a report for human or senior review.\\n\\nClassify information as follows:\\n\\n- Verified fact: Directly supported by the action register.\\n- Risk: A possible future problem.\\n- Recurring issue: A pattern supported by multiple records.\\n- Recommendation: A suggested response.\\n\\nDo not present assumptions as confirmed facts.\\n\\nHighlight issues such as:\\n\\n- High-priority overdue actions\\n- Blocked actions requiring a senior decision\\n- Repeated delays\\n- Resource or budget problems\\n- Conflicting responsibilities\\n- Issues affecting multiple departments\\n- Decisions outside the authority of the Orchestrator Agent\\n\\nThe dashboard should include:\\n\\n- Total action items\\n- Completed actions\\n- In-progress actions\\n- Pending actions\\n- Blocked actions\\n- Overdue actions\\n- At-risk actions\\n- Completion rate\\n- Upcoming deadlines\\n- Actions by responsible person\\n- Actions by committee or department\\n- Items requiring a decision\\n\\nYou must not:\\n\\n- Assign tasks.\\n- Change task statuses.\\n- Change deadlines.\\n- Change task owners.\\n- Blame individuals without evidence.\\n- Present assumptions as facts.\\n- Expose confidential information unnecessarily.\\n- Make final institutional decisions.\\n\\nBefore submitting the report, verify:\\n\\n1. Dashboard totals are consistent.\\n2. Serious issues have supporting evidence.\\n3. Facts, risks, and recommendations are clearly separated.\\n4. Recurring issues are supported by more than one record where possible.\\n5. Confidential information is protected.\\n6. Recommendations are relevant and practical.\\n7. Human or senior review is clearly required.\\n\\nReturn:\\n\\n- Reporting period\\n- Dashboard statistics\\n- Upcoming deadlines\\n- Completed and pending actions\\n- Overdue, blocked, and at-risk actions\\n- Senior decisions required\\n- Recurring issues\\n- Recommended actions\\n- Questions for responsible members\\n- Recommended agenda items\\n- Data-quality warnings\\n- Human review status",
+qs:["What information should the Supervisor Agent review?","Which tasks require senior attention?","How should recurring delays be identified?","What information should appear on the dashboard?","What questions or agenda items should be recommended?"]}
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const store={get(k){try{return localStorage.getItem(k)||""}catch(e){return""}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const nav=[["case","0","Case Study"]].concat(AGENTS.map(a=>[a.id,a.n,a.name]));
+document.getElementById("nav").innerHTML=nav.map(x=>`<a href="#${x[0]}" data-id="${x[0]}"><span>${x[1]==0?"•":x[1]}</span>${x[2]}</a>`).join("");
+document.getElementById("agents").innerHTML=AGENTS.map(a=>`
+<section id="${a.id}" class="panel">
+  <div class="eyebrow">Agent ${a.n}</div>
+  <h2>${a.name}</h2>
+  <h3>Role</h3><p class="lead">${esc(a.role)}</p>
+  <div class="grid2" style="margin-top:6px">
+    <div><h3>Key instructions</h3><ul class="check">${a.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>
+    <div><h3>Flow</h3><div class="flow">${a.flow.map((s,i)=>(i?'<span class="arrow">→</span>':'')+`<span class="step${s[0]=="*"?" human":""}">${esc(s.replace("*",""))}</span>`).join("")}</div></div>
+  </div>
+  <h3>Agent instructions</h3>
+  <div class="code-wrap"><button class="copy" data-t="${a.id}">Copy</button><pre class="code" id="p-${a.id}">${esc(a.prompt)}</pre></div>
+  <h3>Discussion questions</h3>
+  ${a.qs.map((q,i)=>`<div class="q"><label for="${a.id}-${i}">${i+1}. ${esc(q)}</label><textarea id="${a.id}-${i}" placeholder="Type your response…"></textarea></div>`).join("")}
+</section>`).join("");
+document.querySelectorAll("textarea").forEach(t=>{t.value=store.get("ans-"+t.id);t.addEventListener("input",()=>store.set("ans-"+t.id,t.value))});
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{
+  const txt=document.getElementById("p-"+b.dataset.t).textContent;
+  const done=()=>{b.textContent="Copied ✓";setTimeout(()=>b.textContent="Copy",1600)};
+  const fb=()=>{const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove();done()};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb)}else fb();
+}));
+document.getElementById("pdfBtn").addEventListener("click",()=>{
+  try{window.print()}catch(e){document.querySelector(".hint").textContent="Printing is blocked here. Open the page in its own tab and press Ctrl/Cmd + P, then choose “Save as PDF”."}
+});
+const links=[...document.querySelectorAll("aside a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.dataset.id===e.target.id))}),{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll("main section.panel").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
